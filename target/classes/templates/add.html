@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Adicionar Carro</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.6.0/dist/full.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-6 bg-gray-100">
+    <h1 class="text-3xl font-bold mb-6">Cadastrar Novo Carro</h1>
+    <form th:action="@{/add}" th:object="${car}" method="post" class="space-y-4">
+        <input type="text" th:field="*{marca}" placeholder="Marca" class="input input-bordered w-full" required />
+        <input type="text" th:field="*{modelo}" placeholder="Modelo" class="input input-bordered w-full" required />
+        <input type="number" th:field="*{ano}" placeholder="Ano" class="input input-bordered w-full" required />
+        <input type="number" step="0.01" th:field="*{valor}" placeholder="Valor" class="input input-bordered w-full" required />
+        <label class="flex items-center space-x-2">
+            <input type="checkbox" th:field="*{disponivel}" class="checkbox" /> <span>Disponível</span>
+        </label>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+    </form>
+    <a href="/" class="btn btn-secondary mt-4">Voltar</a>
+</body>
+</html>

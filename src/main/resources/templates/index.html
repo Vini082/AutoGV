@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Carros</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.6.0/dist/full.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-6 bg-gray-100">
+    <h1 class="text-3xl font-bold mb-6">Catálogo de Carros</h1>
+
+    <a href="/add" class="btn btn-primary mb-4">Adicionar Carro</a>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        
+        <div th:each="car : ${carros}" class="card bg-base-100 shadow-xl">
+            
+            <div class="card-body">
+                <h2 class="card-title" th:text="${car.marca} + ' ' + ${car.modelo}"></h2>
+                <p><b>Ano:</b> <span th:text="${car.ano}"></span></p>
+                <p><b>Valor:</b> R$ <span th:text="${car.valor}"></span></p>
+                <p th:text="${car.disponivel} ? 'Disponível' : 'Indisponível'"></p>
+
+               <div class="card-actions justify-end m-4">
+                <a th:href="@{'/delete/' + ${car.id}}" class="btn btn-error btn-sm">🗑</a>
+        </div>
+            </div>
+            
+        </div>
+        </div>
+</body>
+</html>
